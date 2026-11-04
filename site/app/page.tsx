@@ -93,7 +93,7 @@ export default function Page() {
           <Section title="On the board">
             <p className={text}>
               {plural(notes.length, "note", "notes")} from {plural(people, "person", "people")}. The newest six get a
-              row; everyone before them is listed under the board.
+              row; everyone before them is listed under it on the profile.
             </p>
             <ul className="m-0 flex list-none flex-col gap-[12px] p-0">
               {notes.slice(0, 6).map((n) => (
@@ -130,16 +130,20 @@ export default function Page() {
 
           <Section title="Make your own">
             <p className={text}>
-              It&apos;s three scripts and one workflow, no packages. Copy them into your own profile repo, then set{" "}
-              <code className="font-mono text-white/80">OWNER</code> and{" "}
-              <code className="font-mono text-white/80">REPO</code> at the top of{" "}
-              <code className="font-mono text-white/80">scripts/wall.mjs</code>.
+              It&apos;s three scripts and one workflow, no packages. Copy them into your own profile repo, then in{" "}
+              <code className="font-mono text-white/80">scripts/wall.mjs</code> put your name in place of mine in{" "}
+              <code className="font-mono text-white/80">OWNER</code>,{" "}
+              <code className="font-mono text-white/80">REPO</code> and{" "}
+              <code className="font-mono text-white/80">WRITE_URL</code>. The images load from the{" "}
+              <code className="font-mono text-white/80">master</code> branch, so if yours is{" "}
+              <code className="font-mono text-white/80">main</code>, change{" "}
+              <code className="font-mono text-white/80">RAW</code> too.
             </p>
             <Code
               label="Copy"
               code={`git clone ${TOOL.repo.url}
 cd <you>   # your profile repo
-mkdir -p scripts wall .github/workflows
+mkdir -p scripts wall assets .github/workflows
 cp ../tirthjivani/scripts/${SCRIPTS} scripts/
 cp ../tirthjivani/scripts/${FILES} scripts/
 cp ../tirthjivani/.github/workflows/wall.yml .github/workflows/
@@ -155,7 +159,7 @@ echo '{ "messages": [] }' > wall/wall.json`}
             />
             <Code label="Draw it" code="node scripts/wall.mjs render" />
             <p className={text}>
-              Then commit and push. The Action needs Node 22 and paints any issue whose title starts with{" "}
+              Then commit and push. The Action runs on Node 22 and paints any issue whose title starts with{" "}
               <code className="font-mono text-white/80">wall:</code>.
             </p>
           </Section>

@@ -40,10 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# made from components/string-clock.tsx by scripts/registry.mjs
-/public/r/
-/public/string-clock.tsx
-
 # made by scripts/prepare.mjs before every dev and build
 /public/wall.svg
 /lib/wall-data.json
