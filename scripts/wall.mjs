@@ -52,7 +52,9 @@ async function avatar(login) {
 // the start of every note, for renderers that don't run SVG animation.
 function board(notes, avatars, totals, t, dark) {
   const W = 1280, PAD = 56, P = 7.5, R = 2.7, RH = 90, AV = 48;
-  const fx = PAD + 300;
+  // Atkinson Mono runs wider than the old pixel face: the field starts
+  // further in, so the name and date beside it stay clear.
+  const fx = PAD + 330;
   const cols = Math.floor((W - PAD - fx) / P);
   const fieldW = cols * P, fieldH = 7 * P;
   const y0 = PAD + 44;
@@ -81,7 +83,7 @@ function board(notes, avatars, totals, t, dark) {
       : `<circle cx="${PAD + AV / 2}" cy="${cy}" r="${AV / 2}" fill="${t.stroke}"/><text x="${PAD + AV / 2}" y="${cy + 8}" fill="${t.text}" text-anchor="middle">${esc(note.author[0].toUpperCase())}</text>`;
     const handle = note.author.length > 15 ? `${note.author.slice(0, 14)}…` : note.author;
     rows += `<text x="${PAD + AV + 20}" y="${cy - 5}" fill="${t.text}">@${esc(handle)}</text>`;
-    rows += `<text x="${PAD + AV + 20}" y="${cy + 21}" fill="${t.muted}" font-size="18">${fmtDate(note.at)}${i === 0 ? ` · <tspan fill="${t.text}">new</tspan>` : ""}</text>`;
+    rows += `<text x="${PAD + AV + 20}" y="${cy + 21}" fill="${t.muted}" font-size="16">${fmtDate(note.at)}${i === 0 ? ` · <tspan fill="${t.text}">new</tspan>` : ""}</text>`;
 
     const { cols: msgCols, dots } = layout(note.text);
     const scroll = msgCols > cols;
@@ -122,8 +124,8 @@ ${css}
 <filter id="mono"><feColorMatrix type="saturate" values="0"/></filter>
 ${dark ? `<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="3" result="b"/><feComponentTransfer in="b" result="s"><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : ""}
 </defs>
-<rect width="${W}" height="${H}" rx="22" fill="${t.card}" stroke="${t.stroke}" stroke-width="2"/>
-<text x="${PAD}" y="${PAD + 18}" fill="${t.text}">The Wall</text>
+<rect width="${W}" height="${H}" fill="${t.card}"/>
+<text x="${PAD}" y="${PAD + 18}" fill="${t.text}">THE WALL</text>
 <text x="${W - PAD}" y="${PAD + 18}" fill="${t.muted}" text-anchor="end">${plural(totals.notes, "note", "notes")} from ${plural(totals.people, "person", "people")}</text>
 ${rows}
 <g${dark ? ' filter="url(#glow)"' : ""} fill="${t.lit}"><g clip-path="url(#k)">${lit}</g></g>
