@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* The portfolio's dark theme (tirthjivani.in), the one every tool wears. */
+:root {
+  --bg: #101114;
+  --fg: #ffffff;
+  /* Chips: buttons, links and the music. */
+  --chip: #27282b;
+  /* The music chip blends with `difference`, so its fill is whatever,
+     differenced with --bg, shows as --chip. */
+  --nav-chip: #37393f;
+  --line: rgb(255 255 255 / 0.08);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-circular);
+  --font-mono: var(--font-atkinson-mono);
+}
+
+/* Atkinson Hyperlegible Mono, opened up a touch, as on the portfolio. */
+@layer base {
+  .font-mono {
+    letter-spacing: 0.22px;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* The panel's sliders: a hairline track and a square thumb, like the chips. */
+input[type="range"] {
+  appearance: none;
+  background: transparent;
+  height: 23px;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: var(--fg);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--fg);
+}
+input[type="range"]:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
