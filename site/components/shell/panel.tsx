@@ -160,6 +160,32 @@ export function LinkChip({ href, children, download }: { href: string; children:
   );
 }
 
+// Where this tool could go next, and who to tell: @tirth.design on Instagram.
+const INSTAGRAM = "https://instagram.com/tirth.design";
+
+export function Ideas({ ideas }: { ideas: string[] }) {
+  return (
+    <Section title="Ideas">
+      <ul className="m-0 flex list-none flex-col gap-[8px] p-0">
+        {ideas.map((idea) => (
+          <li key={idea} className="flex gap-[8px] text-[15px] leading-[1.45] text-white/60">
+            <span aria-hidden className="text-white/40">
+              →
+            </span>
+            {idea}
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 text-[15px] leading-[1.45] text-white/60">
+        Want one of these, or something wilder? Let&apos;s make it.
+      </p>
+      <div className="flex flex-wrap gap-[6px]">
+        <LinkChip href={INSTAGRAM}>@tirth.design</LinkChip>
+      </div>
+    </Section>
+  );
+}
+
 // The portfolio's arrows, on pixelarticons' 24-cell grid.
 function ArrowUpRight() {
   return (

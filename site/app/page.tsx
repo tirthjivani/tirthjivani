@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ToolShell } from "@/components/shell/ToolShell";
-import { Code, LinkChip, PanelHeader, Section } from "@/components/shell/panel";
+import { Code, Ideas, LinkChip, PanelHeader, Section } from "@/components/shell/panel";
 import wall from "@/lib/wall-data.json";
 import { TOOL } from "@/tool.config";
 
@@ -164,16 +164,29 @@ echo '{ "messages": [] }' > wall/wall.json`}
             </p>
           </Section>
 
-          <Section title="Links">
-            <div className="flex flex-wrap gap-[6px]">
-              {TOOL.repo.public && <LinkChip href={TOOL.repo.url}>README</LinkChip>}
-              {TOOL.links.map((l) => (
-                <LinkChip key={l.href} href={l.href}>
-                  {l.label}
-                </LinkChip>
-              ))}
-            </div>
-          </Section>
+          {TOOL.inspiration.length > 0 && (
+
+            <Section title="Inspiration">
+
+              <div className="flex flex-wrap gap-[6px]">
+
+                {TOOL.inspiration.map((l) => (
+
+                  <LinkChip key={l.href} href={l.href}>
+
+                    {l.label}
+
+                  </LinkChip>
+
+                ))}
+
+              </div>
+
+            </Section>
+
+          )}
+
+          <Ideas ideas={TOOL.ideas} />
         </>
       }
     />
