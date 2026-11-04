@@ -9,16 +9,6 @@ const chip =
   "inline-flex items-center gap-[6px] rounded-[3px] bg-[color:var(--chip)] font-mono text-[13px] uppercase leading-none transition-colors duration-150 ease-in-out";
 const dim = "text-white/40 hover:text-white/60 active:text-white/20";
 
-export function PanelHeader({ number, name, description }: { number: string; name: string; description: string }) {
-  return (
-    <div>
-      <p className="m-0 font-mono text-[13px] uppercase leading-none text-white/40">{number}</p>
-      <h1 className="m-0 mt-[12px] text-[28px] font-normal leading-[1.05] tracking-[-0.035em]">{name}</h1>
-      <p className="m-0 mt-[12px] text-[15px] leading-[1.45] text-white/60">{description}</p>
-    </div>
-  );
-}
-
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-[40px]">

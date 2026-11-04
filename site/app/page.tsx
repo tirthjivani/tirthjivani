@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { ToolShell } from "@/components/shell/ToolShell";
-import { Code, Ideas, LinkChip, PanelHeader, Section } from "@/components/shell/panel";
+import { Code, Ideas, LinkChip, Section } from "@/components/shell/panel";
 import wall from "@/lib/wall-data.json";
 import { TOOL } from "@/tool.config";
 
-// The wall as it is on the profile, and down the right: how to leave a note,
+// The wall as it is on the profile, and under the title: how to leave a note,
 // what's on the board, how it gets there, and how to make one of your own.
+// Nothing here changes the wall, so there's no controls panel.
 
 type Note = { text: string; author: string; issue: number | null; at: string };
 
@@ -43,8 +44,11 @@ const FILES = "{blocklist.txt,geist-pixel.woff2,geist-pixel-metrics.json}";
 export default function Page() {
   return (
     <ToolShell
+      number={TOOL.number}
+      title={TOOL.name}
+      description={TOOL.description}
       stage={
-        <div className="flex h-full items-center justify-center px-[16px] pb-[24px] pt-[56px] md:p-[56px]">
+        <div className="flex h-full items-center justify-center px-[16px] py-[24px] md:p-[56px]">
           <a
             href={TOOL.write}
             target="_blank"
@@ -60,15 +64,13 @@ export default function Page() {
               alt={notes.slice(0, 6).map((n) => `“${n.text}” — @${n.author}`).join(" · ")}
               width={1280}
               height={680}
-              className="block h-auto max-h-[calc(82svh-80px)] w-full object-contain md:max-h-[calc(100svh-112px)]"
+              className="block h-auto max-h-[calc(72svh-48px)] w-full object-contain md:max-h-[calc(100svh-112px)]"
             />
           </a>
         </div>
       }
-      panel={
+      info={
         <>
-          <PanelHeader number={TOOL.number} name={TOOL.name} description={TOOL.description} />
-
           <Section title="Leave a note">
             <p className={text}>
               Open an issue with your note in its title, after <code className="font-mono text-white/80">wall:</code>.
