@@ -1,0 +1,13 @@
+/* The board comes in two: the dark one on the dark theme, the light one on
+   the light theme (html.light). */
+.light {
+  display: none;
+}
+
+:global(html.light) .dark {
+  display: none;
+}
+
+:global(html.light) .light {
+  display: block;
+}

@@ -1,9 +1,10 @@
 // Gets the page what it shows, before every dev and build. None of it is
 // committed: the wall changes with every note, and the fonts aren't ours to
 // put in a public repo.
-//   public/wall.svg      the board as it is now, the dark one
-//   lib/wall-data.json   the notes behind it, for the panel
-//   app/fonts/*          the portfolio's Circular and Riteblock
+//   public/wall-dark.svg   the board as it is now, dark theme
+//   public/wall-light.svg  and light theme (html.light)
+//   lib/wall-data.json     the notes behind it, for the panel
+//   app/fonts/*            the portfolio's Circular and Riteblock
 // The wall comes from the repo this site sits in (../assets, ../wall), or
 // from GitHub when the build can't see past site/.
 import { copyFile, mkdir, readdir, readFile, writeFile, access } from "node:fs/promises";
@@ -23,19 +24,27 @@ async function get(url, as = "text") {
 
 // ── The wall ───────────────────────────────────────────────────────────────
 await mkdir(here("public/"), { recursive: true });
+const THEMES = ["dark", "light"];
 let data;
 if (await exists(repo("wall/wall.json"))) {
   data = JSON.parse(await readFile(repo("wall/wall.json"), "utf8"));
-  // wall.mjs keeps one board, named for its note count; take the highest anyway.
-  const boards = (await readdir(repo("assets/"))).filter((f) => /^wall-\d+-dark\.svg$/.test(f)).sort();
-  if (!boards.length) throw new Error("no wall-*-dark.svg in assets/");
-  await copyFile(repo(`assets/${boards.at(-1)}`), here("public/wall.svg"));
-  console.log(`wall: ${boards.at(-1)} from the repo`);
+  // wall.mjs keeps one board a theme, named for its note count; take the
+  // highest anyway.
+  const files = await readdir(repo("assets/"));
+  for (const theme of THEMES) {
+    const boards = files.filter((f) => new RegExp(`^wall-\\d+-${theme}\\.svg$`).test(f)).sort();
+    if (!boards.length) throw new Error(`no wall-*-${theme}.svg in assets/`);
+    await copyFile(repo(`assets/${boards.at(-1)}`), here(`public/wall-${theme}.svg`));
+    console.log(`wall: ${boards.at(-1)} from the repo`);
+  }
 } else {
   data = JSON.parse(await get(`${RAW}/wall/wall.json`));
-  const file = `wall-${String(data.messages.length).padStart(4, "0")}-dark.svg`;
-  await writeFile(here("public/wall.svg"), await get(`${RAW}/assets/${file}`, "bytes"));
-  console.log(`wall: ${file} from GitHub`);
+  const count = String(data.messages.length).padStart(4, "0");
+  for (const theme of THEMES) {
+    const file = `wall-${count}-${theme}.svg`;
+    await writeFile(here(`public/wall-${theme}.svg`), await get(`${RAW}/assets/${file}`, "bytes"));
+    console.log(`wall: ${file} from GitHub`);
+  }
 }
 await writeFile(here("lib/wall-data.json"), JSON.stringify(data, null, 2) + "\n");
 

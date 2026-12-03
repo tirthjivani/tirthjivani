@@ -1,0 +1,62 @@
+{
+  "custom": true,
+  "sections": [
+    {
+      "title": "Leave a note",
+      "text": [
+        "Open an issue with your note in its title, after “wall:”. The link fills it in for you."
+      ],
+      "list": [
+        "Up to 40 characters.",
+        "Letters, numbers and basic punctuation. It's all set in capitals.",
+        "<3 becomes ♥.",
+        "No links. It's public and on my profile, so keep it kind.",
+        "One note every 10 minutes."
+      ],
+      "links": [
+        {
+          "label": "Write on the wall",
+          "href": "https://github.com/tirthjivani/tirthjivani/issues/new?title=wall%3A%20&body=%F0%9F%91%8B%20Thanks%20for%20stopping%20by%21%0A%0A%2A%2APut%20your%20message%20in%20the%20title%20above%2A%2A%2C%20after%20%60wall%3A%60%20%E2%80%94%20for%20example%20%60wall%3A%20hello%20from%20Berlin%60.%0A%0A-%20Letters%2C%20numbers%20and%20basic%20punctuation%2C%20up%20to%2040%20characters%20%28%60%3C3%60%20becomes%20a%20%E2%99%A5%29%0A-%20Hit%20%2A%2ACreate%2A%2A.%20A%20GitHub%20Action%20paints%20it%20onto%20the%20board%20in%20about%20a%20minute%20and%20closes%20this%20issue.%0A-%20It%27s%20public%20and%20shows%20up%20on%20my%20profile%2C%20so%20keep%20it%20kind.%0A"
+        }
+      ]
+    },
+    {
+      "title": "How it works",
+      "ordered": true,
+      "list": [
+        "You open an issue titled “wall: your note”.",
+        "A GitHub Action checks it and paints it onto the board, in dots.",
+        "It commits the new board to the README, replies, and closes the issue. About a minute, start to end."
+      ]
+    },
+    {
+      "title": "Make your own",
+      "text": [
+        "It's three scripts and one workflow, no packages. Copy them into your own profile repo, then in scripts/wall.mjs put your name in place of mine in OWNER, REPO and WRITE_URL. The images load from the master branch, so if yours is main, change RAW too."
+      ],
+      "code": [
+        {
+          "label": "Copy",
+          "code": "git clone https://github.com/tirthjivani/tirthjivani\ncd <you>   # your profile repo\nmkdir -p scripts wall assets .github/workflows\ncp ../tirthjivani/scripts/{wall,theme,dotfont}.mjs scripts/\ncp ../tirthjivani/scripts/{blocklist.txt,geist-pixel.woff2,geist-pixel-metrics.json} scripts/\ncp ../tirthjivani/.github/workflows/wall.yml .github/workflows/\necho '{ \"messages\": [] }' > wall/wall.json"
+        },
+        {
+          "label": "README.md",
+          "code": "<!-- wall:start -->\n<!-- wall:end -->\n\n<!-- wall-history:start -->\n<!-- wall-history:end -->"
+        },
+        {
+          "label": "Draw it",
+          "code": "node scripts/wall.mjs render"
+        }
+      ],
+      "after": [
+        "Then commit and push. The Action runs on Node 22 and paints any issue whose title starts with “wall:”."
+      ]
+    }
+  ],
+  "inspiration": [],
+  "ideas": [
+    "Old notes fading like paint left in the sun.",
+    "Enough notes and the wall turns into a pixel drawing.",
+    "The same wall as a guestbook for your own site."
+  ]
+}

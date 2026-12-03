@@ -41,6 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # made by scripts/prepare.mjs before every dev and build
-/public/wall.svg
+/public/wall-dark.svg
+/public/wall-light.svg
 /lib/wall-data.json
 /app/fonts/

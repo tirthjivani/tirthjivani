@@ -1,52 +1,48 @@
 import type { ReactNode } from "react";
-import { MusicDock } from "./MusicToggle";
+import type { ToolRow } from "@/lib/toolContent";
+import { Navbar } from "./Navbar";
 
-// Every tool's frame, from the portfolio. The logo in the top-left corner
-// leads back to tirthjivani.in, with the tool's name big beneath it and a
-// line about it; under those, how to take it and where it came from. The
-// tool fills the middle, and the right-hand panel holds only its controls.
-// The music sits in the bottom-left. On a phone it all stacks: the name, the
-// tool, its controls, then the rest.
+// Every tool's page, as on tirthjivani.in/tools: its number, name and line
+// about it big in the top-left corner; under them, what it does, how to take
+// it and where it came from (ToolInfo). The tool fills the middle, and a
+// right-hand panel holds its settings, if it has any. On a phone it all
+// stacks: the name, the tool, its settings, then the rest.
+//
+// From md up the page is the screen's height, and the left column and the
+// panel scroll on their own.
 export function ToolShell({
-  number,
-  title,
-  description,
+  tool,
   stage,
   controls,
   info,
 }: {
-  number: string;
-  title: string;
-  description: string;
+  tool: ToolRow;
   stage: ReactNode;
   /** Only the tool's settings. Without any, there's no right-hand panel. */
   controls?: ReactNode;
-  /** Everything else: install, inspiration, ideas. */
+  /** Everything else: what it does, install, inspiration, ideas. */
   info?: ReactNode;
 }) {
   return (
     <>
-      <header className="fixed left-[16px] top-[16px] z-50" style={{ mixBlendMode: "difference" }}>
-        <a
-          href="https://tirthjivani.in"
-          aria-label="Tirth Jivani"
-          className="inline-block text-[18px] font-medium leading-none tracking-[-0.54px] text-white"
-          style={{ fontFamily: "var(--font-riteblock)" }}
-        >
-          TJ
-        </a>
-      </header>
+      <Navbar />
       <div
         className={`grid grid-cols-1 md:h-svh md:grid-rows-[auto_minmax(0,1fr)] ${
           controls ? "md:grid-cols-[320px_minmax(0,1fr)_300px]" : "md:grid-cols-[320px_minmax(0,1fr)]"
         }`}
       >
-        <div className="relative z-10 px-[16px] pt-[56px] md:col-start-1 md:row-start-1">
-          <p className="m-0 font-mono text-[13px] uppercase leading-none text-white/40">{number}</p>
-          <h1 className="m-0 mt-[12px] text-[56px] font-normal leading-[0.95] tracking-[-0.045em] md:text-[64px]">
-            {title}
-          </h1>
-          <p className="m-0 mt-[16px] max-w-[300px] text-[15px] leading-[1.45] text-white/60">{description}</p>
+        <div className="relative z-10 px-[16px] pt-[64px] md:col-start-1 md:row-start-1 md:pt-[56px]">
+          <p className="m-0 inline-block font-mono text-[13px] uppercase leading-none tabular-nums text-white/40">
+            {tool.number}
+          </p>
+          <div className="mt-[12px]">
+            <h1 className="m-0 inline-block text-[56px] font-normal leading-[0.95] tracking-[-0.045em] text-[color:var(--fg)] md:text-[64px]">
+              {tool.name}
+            </h1>
+          </div>
+          <div className="mt-[16px] max-w-[300px]">
+            <p className="m-0 text-[15px] leading-[1.45] text-white/60">{tool.description}</p>
+          </div>
         </div>
         <main className="relative h-[72svh] md:col-start-2 md:row-span-2 md:row-start-1 md:h-auto">{stage}</main>
         {controls && (
@@ -60,7 +56,6 @@ export function ToolShell({
           </div>
         )}
       </div>
-      <MusicDock />
     </>
   );
 }

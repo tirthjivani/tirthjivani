@@ -2,8 +2,10 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-// The pieces of a tool's right-hand panel, in the portfolio's language: mono
-// capitals, dimmed labels, chips for anything to press.
+// The pieces of a tool's page (ToolShell), in the portfolio's language: mono
+// capitals, dimmed labels, chips for anything to press. The same as
+// tirthjivani.in's components/tools/panel.tsx, less the controls this page
+// has no use for.
 
 const chip =
   "inline-flex items-center gap-[6px] rounded-[3px] bg-[color:var(--chip)] font-mono text-[13px] uppercase leading-none transition-colors duration-150 ease-in-out";
@@ -15,93 +17,6 @@ export function Section({ title, children }: { title: string; children: ReactNod
       <h2 className="m-0 font-mono text-[13px] font-normal uppercase leading-none text-white/40">{title}</h2>
       <div className="mt-[16px] flex flex-col gap-[14px]">{children}</div>
     </section>
-  );
-}
-
-/** A setting: its name on the left, its control on the right. */
-export function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-[12px]">
-      <span className="font-mono text-[13px] uppercase leading-none text-white/40">{label}</span>
-      <div className="flex min-w-0 flex-wrap items-center gap-[6px]">{children}</div>
-    </div>
-  );
-}
-
-/** One of a few: chips, the chosen one lit like the portfolio's current tab. */
-export function Choice<T extends string | number | boolean>({
-  options,
-  value,
-  onChange,
-}: {
-  options: { label: string; value: T }[];
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return options.map((o) => (
-    <button
-      key={String(o.value)}
-      type="button"
-      aria-pressed={o.value === value}
-      onClick={() => onChange(o.value)}
-      className={`${chip} cursor-pointer px-[7px] py-[5px] ${o.value === value ? "text-white" : dim}`}
-    >
-      {o.label}
-    </button>
-  ));
-}
-
-/** Colour swatches, the chosen one ringed. */
-export function Swatches({ colors, value, onChange }: { colors: string[]; value: string; onChange: (c: string) => void }) {
-  return colors.map((c) => (
-    <button
-      key={c}
-      type="button"
-      aria-label={c}
-      aria-pressed={c === value}
-      onClick={() => onChange(c)}
-      className={`size-[23px] cursor-pointer rounded-[3px] p-[5px] transition-colors duration-150 ${
-        c === value ? "bg-white/25" : "bg-[color:var(--chip)] hover:bg-white/10"
-      }`}
-    >
-      <span className="block size-full rounded-[2px]" style={{ background: c }} />
-    </button>
-  ));
-}
-
-export function Slider({
-  value,
-  min,
-  max,
-  step,
-  onChange,
-  format = (v) => String(v),
-  label,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (v: number) => void;
-  format?: (v: number) => string;
-  label: string;
-}) {
-  return (
-    <>
-      <input
-        type="range"
-        aria-label={label}
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="min-w-0 flex-1"
-      />
-      <span className="w-[4ch] text-right font-mono text-[13px] leading-none tabular-nums text-white/60">
-        {format(value)}
-      </span>
-    </>
   );
 }
 

@@ -18,10 +18,16 @@ export function Music() {
   useEffect(() => {
     let live = true;
     const start = (e: Event) => {
-      // A press on the music button decides for itself.
-      if (e.target instanceof Element && e.target.closest("[data-music]")) {
+      // A press in the player decides for itself: its play button, or a
+      // track picked from its list, starts it; a skip just moves on.
+      if (
+        e.target instanceof Element &&
+        e.target.closest("#music-player, [data-music]")
+      ) {
         return;
       }
+      // Turned off in the meantime.
+      if (!wanted()) return unlisten();
       void play().then((started) => {
         if (started) unlisten();
       });
@@ -50,7 +56,12 @@ export function Music() {
     };
     document.addEventListener("visibilitychange", retitle);
     // Paused or played from the browser's media controls while away, too.
-    const unsubscribe = subscribe(retitle);
+    // And once it's playing, however it was started (the player's own
+    // button, say), the first press has nothing left to do.
+    const unsubscribe = subscribe(() => {
+      retitle();
+      if (isPlaying()) unlisten();
+    });
     return () => {
       live = false;
       unlisten();

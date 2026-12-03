@@ -1,16 +1,112 @@
 @import "tailwindcss";
 
-/* The portfolio's dark theme (tirthjivani.in), the one every tool wears. */
+/* tirthjivani.in's themes: dark, and light while html.light is on. The parts
+   of its globals.css a tool's page uses. */
 :root {
   --bg: #101114;
   --fg: #ffffff;
-  /* Chips: buttons, links and the music. */
-  --chip: #27282b;
-  /* The music chip blends with `difference`, so its fill is whatever,
-     differenced with --bg, shows as --chip. */
+  /* The music player's pane. */
+  --cs-tile: #1d1e21;
+  --cs-tile-raised: #27282b;
+  /* Chips: the nav tabs, buttons, links and code. */
+  --chip: var(--cs-tile-raised);
+  /* The navbar blends with `difference` against the page, so its chips are
+     filled with whatever, differenced with --bg, shows as --chip:
+     --bg + --chip, channel by channel. */
   --nav-chip: #37393f;
-  --line: rgb(255 255 255 / 0.08);
-  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f7f7f7;
+  --fg: #000000;
+  --cs-tile: #ececea;
+  --cs-tile-raised: #e0ded8;
+  --chip: #d6d6d5;
+  /* The blend is off in light mode (below), so the chip shows as it is. */
+  --nav-chip: var(--chip);
+}
+
+/* Theme-aware text utilities. Re-point the white-on-dark colors to the
+   foreground variable so any element using `text-white` / `text-white/NN`
+   inverts in light mode. Dark mode keeps the original Tailwind values. */
+html.light .text-white {
+  color: var(--fg);
+}
+html.light .text-white\/20 {
+  color: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+html.light .text-white\/30 {
+  color: color-mix(in srgb, var(--fg) 25%, transparent);
+}
+html.light .text-white\/40 {
+  color: color-mix(in srgb, var(--fg) 40%, transparent);
+}
+html.light .text-white\/50 {
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+}
+html.light .text-white\/60 {
+  color: color-mix(in srgb, var(--fg) 60%, transparent);
+}
+html.light .text-white\/80 {
+  color: color-mix(in srgb, var(--fg) 80%, transparent);
+}
+html.light .hover\:text-white\/50:hover {
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+}
+html.light .hover\:text-white\/60:hover {
+  color: color-mix(in srgb, var(--fg) 60%, transparent);
+}
+html.light .active\:text-white\/20:active {
+  color: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+
+/* The theme switch (ThemeToggle). The browser snapshots the page in the old
+   theme and the new one, and the new snapshot shows through a circle growing
+   from the toggle: the script animates this mask's size and position. The
+   gradient's last 28px are the circle's soft edge (EDGE in ThemeToggle). */
+html.theme-flip::view-transition-old(root),
+html.theme-flip::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-flip::view-transition-new(root) {
+  mask-image: radial-gradient(closest-side, #000 calc(100% - 28px), transparent);
+  mask-repeat: no-repeat;
+  mask-size: 0 0;
+}
+
+/* mix-blend-mode: difference assumes a black backdrop. In light mode the
+   backdrop is light and the black text would invert back to white, so the
+   blend is off there. */
+html.light [style*="mix-blend-mode"] {
+  mix-blend-mode: normal !important;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+body {
+  font-family: var(--font-circular), sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 13px;
 }
 
 @theme inline {
@@ -18,35 +114,41 @@
   --font-mono: var(--font-atkinson-mono);
 }
 
-/* Atkinson Hyperlegible Mono, opened up a touch, as on the portfolio. */
+/* Atkinson Hyperlegible Mono, opened up a touch wherever it's set. In the
+   base layer, so a tracking-* utility on the same element still wins. */
 @layer base {
   .font-mono {
     letter-spacing: 0.22px;
   }
 }
 
-html,
-body {
-  background: var(--bg);
-  color: var(--fg);
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
-/* The panel's sliders: a hairline track and a square thumb, like the chips. */
-input[type="range"] {
+/* Sliders (the music player's volume): a hairline track and a small square
+   thumb, both in --fg so they follow the theme. */
+.tool-range {
   appearance: none;
-  background: transparent;
   height: 23px;
+  background: transparent;
   cursor: pointer;
 }
-input[type="range"]::-webkit-slider-runnable-track {
+.tool-range::-webkit-slider-runnable-track {
   height: 1px;
-  background: rgb(255 255 255 / 0.2);
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
 }
-input[type="range"]::-moz-range-track {
+.tool-range::-moz-range-track {
   height: 1px;
-  background: rgb(255 255 255 / 0.2);
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
 }
-input[type="range"]::-webkit-slider-thumb {
+.tool-range::-webkit-slider-thumb {
   appearance: none;
   width: 11px;
   height: 11px;
@@ -54,14 +156,58 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 2px;
   background: var(--fg);
 }
-input[type="range"]::-moz-range-thumb {
+.tool-range::-moz-range-thumb {
   width: 11px;
   height: 11px;
   border: 0;
   border-radius: 2px;
   background: var(--fg);
 }
-input[type="range"]:focus-visible {
+.tool-range:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 2px;
+}
+
+/* The music player's track that's on (MusicToggle, Bars): three bars, in
+   the text's colour, rising and falling out of step while it plays and
+   resting low while it doesn't. */
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 10px;
+  height: 10px;
+}
+.music-eq > span {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(0.3);
+  transition: transform 0.3s ease-out;
+}
+.music-eq[data-moving] > span {
+  animation: music-eq 0.9s ease-in-out infinite alternate;
+}
+.music-eq[data-moving] > span:nth-child(2) {
+  animation-duration: 0.7s;
+  animation-delay: -0.3s;
+}
+.music-eq[data-moving] > span:nth-child(3) {
+  animation-duration: 1.1s;
+  animation-delay: -0.6s;
+}
+@keyframes music-eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-eq[data-moving] > span {
+    animation: none;
+    transform: scaleY(0.7);
+  }
 }
