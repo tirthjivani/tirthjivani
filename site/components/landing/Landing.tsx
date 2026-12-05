@@ -48,6 +48,19 @@ type Props = {
   children: ReactNode;
 };
 
+/** The TJ mark, in the page's ink, over the tool's own name: whose tool it is,
+ *  and the way back to tirthjivani.in. */
+function Maker({ className }: { className?: string }) {
+  return (
+    <a href="https://tirthjivani.in" className={className} aria-label="Tirth Jivani">
+      <svg viewBox="0 0 367 140" width="37" height="14" fill="currentColor" aria-hidden>
+        <path d="M117.56 70V140H58.7798V70H0V0H176.339V70H117.56Z" />
+        <path d="M308.22 70H190.661V0H367V140H190.661V119H308.22V70Z" />
+      </svg>
+    </a>
+  );
+}
+
 export function Anchor({ link, className }: { link: LandingLink; className?: string }) {
   return (
     <a
@@ -138,9 +151,10 @@ export function Landing({ name, icon, sections, navFoot, status, cta, theme, tag
       <style>{`html,body{background:${theme.bg};color-scheme:light}`}</style>
       <div className={s.shell}>
         <nav className={s.nav} aria-label="On this page">
+          <Maker className={s.maker} />
           <a href={`#${sections[0].id}`} className={s.brand}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={icon} alt="" width={26} height={26} />
+            <img src={icon} alt="" width={24} height={24} />
             <span>{name}</span>
           </a>
           <ul>
@@ -157,9 +171,10 @@ export function Landing({ name, icon, sections, navFoot, status, cta, theme, tag
 
         <main className={s.main}>
           <header className={s.topbar}>
+            <Maker className={s.mobileMaker} />
             <a href={`#${sections[0].id}`} className={s.mobileBrand}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={icon} alt="" width={22} height={22} />
+              <img src={icon} alt="" width={24} height={24} />
               {name}
             </a>
             <p className={s.status}>{status}</p>

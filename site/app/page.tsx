@@ -6,10 +6,10 @@ import { TOOL } from "@/tool.config";
 import pageContent from "@/content/profile-wall.json";
 
 // Profile Wall's home, in the house style of holdall.tirthjivani.in and
-// pokey.tirthjivani.in (components/landing). Its words come from
-// content/profile-wall.json, which the docs at /docs still draw in full, and
-// the board and its notes from the repo before each build
-// (scripts/prepare.mjs). The one thing to do is write on the wall.
+// pokey.tirthjivani.in (components/landing), and the site's only page: /docs
+// redirects here (next.config.ts). The board and its notes come from the repo
+// before each build (scripts/prepare.mjs). The one thing to do is write on the
+// wall.
 
 const TITLE = "Profile Wall · Leave a note on my GitHub";
 const DESCRIPTION =
@@ -93,7 +93,7 @@ export default function Page() {
   return (
     <Landing
       name={TOOL.name}
-      icon="/apple-icon.png"
+      icon="/tool-icon.svg"
       sections={SECTIONS}
       navFoot="Free · on GitHub"
       status={
@@ -105,7 +105,6 @@ export default function Page() {
       theme={THEME}
       tagline="Profile Wall. Say hi on my GitHub."
       footerLinks={[
-        { label: "Docs", href: "/docs" },
         ...(REPO ? [{ label: "GitHub", href: REPO, external: true }] : []),
         { label: "Tirth Jivani", href: "https://tirthjivani.in", external: true },
       ]}
@@ -193,12 +192,7 @@ export default function Page() {
         </p>
         <Command>git clone https://github.com/tirthjivani/tirthjivani</Command>
         <Muted>
-          The Action runs on Node 22 and paints any issue whose title starts with &ldquo;wall:&rdquo;. Every step, with the commands to copy,
-          is in{" "}
-          <a href="/docs" style={LINK}>
-            the docs
-          </a>
-          .
+          The Action runs on Node 22 and paints any issue whose title starts with &ldquo;wall:&rdquo;.
         </Muted>
       </Section>
 

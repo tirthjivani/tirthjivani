@@ -52,8 +52,31 @@
   margin-bottom: 36px;
   white-space: nowrap;
 }
-.brand img {
-  border-radius: 6px;
+/* The tool's pixel icon, on its own 24px grid so it stays crisp. */
+.brand img,
+.mobileBrand img {
+  image-rendering: pixelated;
+}
+.maker,
+.mobileMaker {
+  display: block;
+  width: fit-content;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+.maker svg,
+.mobileMaker svg {
+  display: block;
+}
+.page .maker:hover,
+.page .mobileMaker:hover {
+  color: var(--accent-ink);
+}
+.maker {
+  margin-bottom: 20px;
+}
+.mobileMaker {
+  display: none;
 }
 .nav ul {
   list-style: none;
@@ -428,8 +451,10 @@
     width: 100%;
     margin-bottom: 10px;
   }
-  .mobileBrand img {
-    border-radius: 5px;
+  .mobileMaker {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
   }
   .callout {
     flex-direction: column;
