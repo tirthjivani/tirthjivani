@@ -61,19 +61,56 @@ export function Anchor({ link, className }: { link: LandingLink; className?: str
   );
 }
 
+// The section being read: the last one whose top has passed a line 30% down
+// the window. Near the bottom of the page that line slides down to the
+// window's foot, so the last sections, which can't scroll up that far, still
+// get their turn. A section picked in the index stays marked until the
+// visitor scrolls on their own.
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (seen[0]) setActive(seen[0].target.id);
-      },
-      { rootMargin: "-20% 0px -65% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    let pinned = false;
+    let settled = true;
+    let timer = 0;
+    const settle = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (settled = true), 200);
+    };
+    const pick = () => {
+      const h = window.innerHeight;
+      const left = document.documentElement.scrollHeight - (window.scrollY + h);
+      const line = h * (0.3 + 0.7 * Math.min(1, Math.max(0, 1 - left / h)));
+      let id = ids[0];
+      for (const x of ids) {
+        const el = document.getElementById(x);
+        if (el && el.getBoundingClientRect().top <= line) id = x;
+      }
+      setActive(id);
+    };
+    const onScroll = () => {
+      if (pinned && !settled) return settle();
+      pinned = false;
+      pick();
+    };
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element | null)?.closest?.("a")?.getAttribute("href");
+      const id = href?.startsWith("#") ? href.slice(1) : "";
+      if (!ids.includes(id)) return;
+      pinned = true;
+      settled = false;
+      setActive(id);
+      settle();
+    };
+    pick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", pick);
+    document.addEventListener("click", onClick);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", pick);
+      document.removeEventListener("click", onClick);
+    };
   }, [ids]);
   return active;
 }
