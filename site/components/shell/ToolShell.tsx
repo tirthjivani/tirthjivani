@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ToolRow } from "@/lib/toolContent";
 import { Navbar } from "./Navbar";
+import { PageChip } from "./panel";
 
 // Every tool's page, as on tirthjivani.in/tools: its number, name and line
 // about it big in the top-left corner; under them, what it does, how to take
@@ -15,6 +16,7 @@ export function ToolShell({
   stage,
   controls,
   info,
+  more,
 }: {
   tool: ToolRow;
   stage: ReactNode;
@@ -22,6 +24,8 @@ export function ToolShell({
   controls?: ReactNode;
   /** Everything else: what it does, install, inspiration, ideas. */
   info?: ReactNode;
+  /** A page of this site's own to point to, under the line about it. */
+  more?: { label: string; href: string };
 }) {
   return (
     <>
@@ -43,6 +47,11 @@ export function ToolShell({
           <div className="mt-[16px] max-w-[300px]">
             <p className="m-0 text-[15px] leading-[1.45] text-white/60">{tool.description}</p>
           </div>
+          {more && (
+            <div className="mt-[16px] flex">
+              <PageChip href={more.href}>{more.label}</PageChip>
+            </div>
+          )}
         </div>
         <main className="relative h-[72svh] md:col-start-2 md:row-span-2 md:row-start-1 md:h-auto">{stage}</main>
         {controls && (

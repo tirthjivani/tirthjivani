@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Mono } from "next/font/google";
 import localFont from "next/font/local";
-import { ClickSound } from "@/components/shell/ClickSound";
 import { Music } from "@/components/shell/Music";
 import { TOOL } from "@/tool.config";
 import "./globals.css";
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
-        <ClickSound />
         <Music />
         {children}
       </body>

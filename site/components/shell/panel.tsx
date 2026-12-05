@@ -65,6 +65,18 @@ export function LinkChip({ href, children, download }: { href: string; children:
   );
 }
 
+/** The same chip, to a page on this site: no new tab, and an arrow ahead. */
+export function PageChip({ href, children }: { href: string; children: ReactNode }) {
+  // A full page load, not next/link: the home is a world of its own, with
+  // none of this page's sound or music.
+  return (
+    <a href={href} className={`${chip} ${dim} py-[3px] pl-[7px] pr-[3px]`}>
+      {children}
+      <ArrowRight />
+    </a>
+  );
+}
+
 // Where this tool could go next, and who to tell: @tirth.design on Instagram.
 const INSTAGRAM = "https://instagram.com/tirth.design";
 
@@ -104,6 +116,15 @@ function ArrowDown() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden className="block shrink-0">
       <path d="M11 4h2v12h-2zM5 12h2v2H5zm2 2h2v2H7zm2 2h2v2H9zm8-4h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2z" />
+    </svg>
+  );
+}
+
+// ArrowDown turned a quarter: a shaft and a stepped head, pointing on.
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden className="block shrink-0">
+      <path d="M4 11h12v2H4zM12 5h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zm-4 8h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z" />
     </svg>
   );
 }
