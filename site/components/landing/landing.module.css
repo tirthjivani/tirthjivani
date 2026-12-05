@@ -365,6 +365,18 @@
   color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
+/* Links inside the words: .page a strips them bare, so they get a soft rule. */
+.page .section p a,
+.page .aside a {
+  color: var(--ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.page .section p a:hover,
+.page .aside a:hover {
+  color: var(--accent-ink);
+  border-bottom-color: currentColor;
+}
 
 .footer {
   margin-top: 72px;
