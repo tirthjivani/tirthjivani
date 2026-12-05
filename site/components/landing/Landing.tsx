@@ -62,9 +62,8 @@ export function Anchor({ link, className }: { link: LandingLink; className?: str
 }
 
 // The section being read: the last one whose top has passed a line 30% down
-// the window. Near the bottom of the page that line slides down to the
-// window's foot, so the last sections, which can't scroll up that far, still
-// get their turn. A section picked in the index stays marked until the
+// the window. Near the bottom of the page, where the last sections can't
+// scroll up that far, the line slides down just enough to meet them. A section picked in the index stays marked until the
 // visitor scrolls on their own.
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
@@ -78,12 +77,19 @@ function useActiveSection(ids: string[]) {
     };
     const pick = () => {
       const h = window.innerHeight;
-      const left = document.documentElement.scrollHeight - (window.scrollY + h);
-      const line = h * (0.3 + 0.7 * Math.min(1, Math.max(0, 1 - left / h)));
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - h;
+      const base = h * 0.3;
+      // How far short of the line the last section stays at the very bottom.
+      // Over that last stretch of scrolling the line slides down to meet it,
+      // so the sections in between still pass it in order.
+      const last = document.getElementById(ids[ids.length - 1]);
+      const short = last ? last.getBoundingClientRect().top + y - max - base : 0;
+      const line = base + Math.max(0, short - (max - y));
       let id = ids[0];
       for (const x of ids) {
         const el = document.getElementById(x);
-        if (el && el.getBoundingClientRect().top <= line) id = x;
+        if (el && el.getBoundingClientRect().top <= line + 1) id = x;
       }
       setActive(id);
     };
