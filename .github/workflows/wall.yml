@@ -1,10 +1,10 @@
 name: Wall
 
-# Someone opened an issue titled "wall: <message>" from the profile README.
+# Someone opened (or reopened) an issue titled "wall: <message>" from the profile README.
 # Paint it onto the board, commit, then reply and close the issue.
 on:
   issues:
-    types: [opened]
+    types: [opened, reopened]
 
 permissions:
   contents: write
