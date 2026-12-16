@@ -15,8 +15,9 @@ const RB = JSON.parse(readFileSync(new URL("./riteblock.json", import.meta.url),
 const W = 1280;
 const PAD = 56;
 
-// The portfolio's diagonal arrow, on pixelarticons' 24-cell grid.
-const ARROW = "M9 5h10v2H9zm2 2h8v2h-8zm2 2h6v2h-6zm2 2h4v2h-4zm2 2h2v2h-2zM11 11h2v2h-2zm-2 2h2v2H9zm-2 2h2v2H7zm-2 2h2v2H5z";
+// The portfolio's diagonal arrow: Pikaicons' arrow-right (MIT), turned up to
+// the right. 24-unit grid, a 2-unit stroke.
+const ARROW = "M15.17 6a30.2 30.2 0 0 1 5.62 5.406c.14.174.21.384.21.594m-5.83 6a30.2 30.2 0 0 0 5.62-5.406A.95.95 0 0 0 21 12m0 0H3";
 
 // ── Header ─────────────────────────────────────────────────────────────────
 // "TIRTH J." as on the About page's footer: Riteblock, ink running edge to
@@ -83,7 +84,7 @@ function chip(label, t, x, y, { arrow = false, lit = false } = {}) {
   if (arrow) {
     const ax = x + w - CHIP.padX + 6 - CHIP.arrow;
     const ay = y + (CHIP.H - CHIP.arrow) / 2;
-    body += `<path transform="translate(${n(ax)} ${n(ay)}) scale(${CHIP.arrow / 24})" d="${ARROW}" fill="${ink}"/>`;
+    body += `<path transform="translate(${n(ax)} ${n(ay)}) scale(${CHIP.arrow / 24}) rotate(-45 12 12)" d="${ARROW}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   return { body, w };
 }

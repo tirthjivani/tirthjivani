@@ -52,11 +52,6 @@
   margin-bottom: 36px;
   white-space: nowrap;
 }
-/* The tool's pixel icon, on its own 24px grid so it stays crisp. */
-.brand img,
-.mobileBrand img {
-  image-rendering: pixelated;
-}
 .maker,
 .mobileMaker {
   display: block;
