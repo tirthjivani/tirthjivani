@@ -89,26 +89,6 @@ function chip(label, t, x, y, { arrow = false, lit = false } = {}) {
   return { body, w };
 }
 
-// ── Impact strip ───────────────────────────────────────────────────────────
-const STATS = ["$4M TO $55M ARR", "4 MAC APPS IN SWIFT", "10+ PRODUCTS LAUNCHED", "GOOGLE I/O"];
-
-function stats(t) {
-  const H = CHIP.H;
-  const widths = STATS.map((s) => chipWidth(s, false));
-  const gap = Math.floor((W - widths.reduce((a, b) => a + b, 0)) / (STATS.length - 1));
-  let x = 0;
-  const body = STATS.map((s, i) => {
-    const c = chip(s, t, x, 0);
-    x += widths[i] + gap;
-    return c.body;
-  }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
-<title id="t">$4M → $55M ARR at Outbox Labs · 4 Mac apps built in Swift · 10+ products launched · Presented at Google I/O</title>
-<style>${FONT_FACE}text{font-family:${FONT_STACK};font-size:${CHIP.size}px;letter-spacing:.44px}</style>
-${body}
-</svg>`;
-}
-
 // ── Buttons ────────────────────────────────────────────────────────────────
 export const BUTTONS = {
   wall: "WRITE ON THE WALL",
@@ -128,9 +108,8 @@ ${body}
 
 for (const [name, t] of Object.entries(THEMES)) {
   out(`header-${name}.svg`, header(t));
-  out(`stats-${name}.svg`, stats(t));
   for (const [id, label] of Object.entries(BUTTONS)) {
     out(`btn-${id}-${name}.svg`, button(label, t, { lit: id === "wall", arrow: id !== "email" }));
   }
 }
-console.log("built header, stats and buttons");
+console.log("built header and buttons");
