@@ -18,19 +18,22 @@ Side projects, designed and built. All of them are on [tirthjivani.in/work](http
 - [TV Remote](https://tv-remote.tirthjivani.in): your TV's remote on the Mac.
 - [Poking Cursor](https://pokey.tirthjivani.in): turns the cursor into a glove, cat paw or mallet that pokes.
 
-**For the web**
+**For your own site**
 
 - [Surf](https://surf.tirthjivani.in): projects on one 3D wave to scroll through. On npm as [surf-wave](https://www.npmjs.com/package/surf-wave).
+- [Edge Curl](https://edge-curl.tirthjivani.in): images that roll away at the screen's edges as you scroll, in one small file. After vibemedia.pl.
+
+**Web apps**
+
 - [Website Toolkit](https://website-toolkit.tirthjivani.in): restyle a site's type in place, then hand an agent the patch.
-- [Edge Curl](https://edge-curl.tirthjivani.in): images that roll away at the screen's edges as you scroll.
 - [Squadifier](https://squadifier.vercel.app): our squad's BGMI tournament tracker.
 
 **Interactions**
 
 - [Beach](https://beach.tirthjivani.in): waves, koi and gulls. Draw in the sand and let the waves take it.
-- [Papercut](https://papercut.tirthjivani.in): fold a sheet of paper, cut it, open it out.
+- [Papercut](https://papercut.tirthjivani.in): fold a sheet of paper, cut it, open it out. After slsh.studio.
 - [Spanda](https://spanda.tirthjivani.in): mandalas in dots that bend and burst under the cursor.
-- [Clock](https://clock.tirthjivani.in): every second of the minute on a string around the time.
+- [Clock](https://clock.tirthjivani.in): every second of the minute on a string around the time. After Quynh Cao.
 - [Sentence](https://tirthjivani.in/tools/sentence): who I am in one sentence, on drops of fluid.
 - [Monogram](https://tirthjivani.in/tools/monogram): my TJ mark as a window onto my photographs.
 
