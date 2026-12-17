@@ -7,9 +7,32 @@ Sr. Product Designer at **[Outbox Labs](https://outbox.vc)**. I design products 
 <a href="https://instagram.com/tirth.design"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/btn-instagram-dark.svg"><img alt="Instagram" src="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/btn-instagram-light.svg" height="26"></picture></a>
 <a href="mailto:tirthjivani17@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/btn-email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/btn-email-light.svg" height="26"></picture></a>
 
-<br>
+## Tools
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/stats-dark.svg"><img alt="$4M → $55M ARR at Outbox Labs · 4 Mac apps built in Swift · 10+ products launched · Presented at Google I/O" src="https://raw.githubusercontent.com/tirthjivani/tirthjivani/master/assets/stats-light.svg" width="100%"></picture>
+Side projects, designed and built. All of them are on [tirthjivani.in/work](https://tirthjivani.in/work).
+
+**Mac apps**
+
+- [Clacktile](https://clacktile.tirthjivani.in): mechanical keyboard sounds for your Mac, from the menu bar. [Source](https://github.com/tirthjivani/clacktile)
+- [Holdall](https://holdall.tirthjivani.in): every browser's tabs side by side in one window.
+- [TV Remote](https://tv-remote.tirthjivani.in): your TV's remote on the Mac.
+- [Poking Cursor](https://pokey.tirthjivani.in): turns the cursor into a glove, cat paw or mallet that pokes.
+
+**For the web**
+
+- [Surf](https://surf.tirthjivani.in): projects on one 3D wave to scroll through. On npm as [surf-wave](https://www.npmjs.com/package/surf-wave).
+- [Website Toolkit](https://website-toolkit.tirthjivani.in): restyle a site's type in place, then hand an agent the patch.
+- [Edge Curl](https://edge-curl.tirthjivani.in): images that roll away at the screen's edges as you scroll.
+- [Squadifier](https://squadifier.vercel.app): our squad's BGMI tournament tracker.
+
+**Interactions**
+
+- [Beach](https://beach.tirthjivani.in): waves, koi and gulls. Draw in the sand and let the waves take it.
+- [Papercut](https://papercut.tirthjivani.in): fold a sheet of paper, cut it, open it out.
+- [Spanda](https://spanda.tirthjivani.in): mandalas in dots that bend and burst under the cursor.
+- [Clock](https://clock.tirthjivani.in): every second of the minute on a string around the time.
+- [Sentence](https://tirthjivani.in/tools/sentence): who I am in one sentence, on drops of fluid.
+- [Monogram](https://tirthjivani.in/tools/monogram): my TJ mark as a window onto my photographs.
 
 ## The wall
 
