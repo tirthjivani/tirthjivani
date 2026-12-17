@@ -90,7 +90,7 @@ function chip(label, t, x, y, { arrow = false, lit = false } = {}) {
 }
 
 // ── Impact strip ───────────────────────────────────────────────────────────
-const STATS = ["$4M TO $55M ARR", "70% LESS UX COMPLEXITY", "10+ PRODUCTS LAUNCHED", "GOOGLE I/O"];
+const STATS = ["$4M TO $55M ARR", "4 MAC APPS IN SWIFT", "10+ PRODUCTS LAUNCHED", "GOOGLE I/O"];
 
 function stats(t) {
   const H = CHIP.H;
@@ -103,7 +103,7 @@ function stats(t) {
     return c.body;
   }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
-<title id="t">$4M → $55M ARR at Outbox Labs · 70% less UX complexity at ReachInbox · 10+ products launched · Presented at Google I/O</title>
+<title id="t">$4M → $55M ARR at Outbox Labs · 4 Mac apps built in Swift · 10+ products launched · Presented at Google I/O</title>
 <style>${FONT_FACE}text{font-family:${FONT_STACK};font-size:${CHIP.size}px;letter-spacing:.44px}</style>
 ${body}
 </svg>`;
