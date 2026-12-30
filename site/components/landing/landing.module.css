@@ -1,15 +1,22 @@
-/* The house style of holdall.tirthjivani.in and pokey.tirthjivani.in: light, quiet, one column
-   beside a sticky side index. --bg and --accent come from the page (Landing's theme). */
+/* The house style of holdall.tirthjivani.in and pokey.tirthjivani.in: quiet, one column
+   beside a sticky side index. The light ground and the accent come from the page (Landing's theme). */
 
 .page {
+  --bg: var(--site-bg, #fbfaf9);
+  --accent: var(--site-accent);
+  --accent-ink: var(--site-accent-ink);
   --ink: #1a1a1c;
   --text: #2b2b2f;
-  --muted: #86868e;
+  --muted: var(--site-muted, #86868e);
   --line: rgba(17, 17, 20, 0.08);
-  --soft: #f2f1ef;
+  --soft: var(--site-soft, #f2f1ef);
   --card: #fff;
+  --on-ink: #fff;
+  --dot: #c9c9cf;
+  /* What's in its corner (ThemeToggle) is clipped with the rest of it. */
+  position: relative;
   min-height: 100svh;
-  background: var(--bg, #fbfaf9);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-circular), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
   font-size: 15.5px;
@@ -18,9 +25,30 @@
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
+/* The same page in the dark: tirthjivani.in's ground, and the site's own accent,
+   lifted where it's written in. */
+:global(html:not(.light)) .page {
+  --bg: #101114;
+  --accent-ink: color-mix(in srgb, var(--site-accent) 50%, #fff);
+  --ink: #f4f4f5;
+  --text: #cbcbd1;
+  --muted: #8f8f98;
+  --line: rgba(255, 255, 255, 0.1);
+  --soft: #1d1e21;
+  --card: #1d1e21;
+  --on-ink: #101114;
+  --dot: #55565c;
+}
+/* The tool's icon is drawn in the light page's ink. */
+:global(html:not(.light)) :is(.brand, .mobileBrand) img {
+  filter: invert(1);
+}
 .page a {
   color: inherit;
   text-decoration: none;
+}
+.page :is(.brand, .mobileBrand, .maker, .mobileMaker) {
+  color: var(--ink);
 }
 .page img {
   display: block;
@@ -125,7 +153,7 @@
 }
 .page .cta {
   font-size: 13.5px;
-  color: #fff;
+  color: var(--on-ink);
   background: var(--ink);
   border-radius: 999px;
   padding: 6px 14px;
@@ -232,7 +260,7 @@
   height: 5px;
   margin-top: 0.72em;
   border-radius: 50%;
-  background: #c9c9cf;
+  background: var(--dot);
 }
 .page kbd,
 .page code {
@@ -314,6 +342,10 @@
   padding: 4px 12px;
   cursor: pointer;
 }
+/* In the dark --soft is the box's own colour: a step up from it. */
+:global(html:not(.light)) .command button {
+  background: #27282b;
+}
 .command button:hover {
   color: var(--accent-ink);
 }
@@ -344,6 +376,9 @@
 }
 .page .button:hover {
   background: var(--accent-ink);
+}
+:global(html:not(.light)) .page .button:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #fff);
 }
 
 .faq details {
@@ -419,6 +454,10 @@
 .page button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+/* Not the buttons, which are round already. */
+.page a:focus-visible,
+.page summary:focus-visible {
   border-radius: 6px;
 }
 
@@ -448,8 +487,8 @@
   }
   .mobileMaker {
     display: block;
-    width: 100%;
-    margin-bottom: 14px;
+    /* 37px, the mark: the rest of its line is empty, beside the theme switch. */
+    margin: 0 calc(100% - 37px) 14px 0;
   }
   .callout {
     flex-direction: column;

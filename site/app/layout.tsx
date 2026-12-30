@@ -57,15 +57,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${circular.variable} ${riteblock.variable} ${atkinsonMono.variable} h-full antialiased`}
+      className={`light ${circular.variable} ${riteblock.variable} ${atkinsonMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        {/* The theme chosen last time (ThemeToggle), before paint, so a light
-            page never flashes dark. */}
+        {/* Light is the default: <html> is served with .light, and a saved choice
+            of dark (theme.ts) takes it off before paint, so there's no flash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`,
+            __html: `(function(){try{if(localStorage.getItem('appearance')==='dark'){document.documentElement.classList.remove('light');}}catch(e){}})();`,
           }}
         />
       </head>

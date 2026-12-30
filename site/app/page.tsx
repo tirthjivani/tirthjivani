@@ -117,16 +117,22 @@ export default function Page() {
         <Demo ratio="1280 / 680" label="The wall as it is on the profile now">
           {/* <img>, not next/image: the board's own CSS runs the dots typing
               in and the long notes scrolling. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/wall-light.svg"
-            alt={notes
-              .slice(0, 6)
-              .map((n) => `“${n.text}” — @${n.author}`)
-              .join(" · ")}
-            width={1280}
-            height={680}
-          />
+          {(["light", "dark"] as const).map((theme) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={theme}
+              src={`/wall-${theme}.svg`}
+              // The one that's hidden is never fetched.
+              loading="lazy"
+              className={theme === "dark" ? "[html.light_&]:hidden!" : "[html:not(.light)_&]:hidden!"}
+              alt={notes
+                .slice(0, 6)
+                .map((n) => `“${n.text}” — @${n.author}`)
+                .join(" · ")}
+              width={1280}
+              height={680}
+            />
+          ))}
         </Demo>
       </Section>
 

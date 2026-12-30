@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { ThemeToggle } from "../ThemeToggle";
 import s from "./landing.module.css";
 
 // The house style of holdall.tirthjivani.in and pokey.tirthjivani.in, as a kit:
@@ -9,7 +10,7 @@ import s from "./landing.module.css";
 // own ground and accent (theme), its words and its demo.
 
 export type LandingTheme = {
-  /** The page's ground, overscroll included. */
+  /** The page's ground in the light, overscroll included. */
   bg: string;
   /** Buttons, focus rings, small highlights. */
   accent: string;
@@ -138,17 +139,18 @@ export function Landing({ name, icon, sections, navFoot, status, cta, theme, tag
   const [ids] = useState(() => sections.map((x) => x.id));
   const active = useActiveSection(ids);
   const vars = {
-    "--bg": theme.bg,
-    "--accent": theme.accent,
-    "--accent-ink": theme.accentInk,
-    ...(theme.soft ? { "--soft": theme.soft } : {}),
-    ...(theme.muted ? { "--muted": theme.muted } : {}),
+    "--site-bg": theme.bg,
+    "--site-accent": theme.accent,
+    "--site-accent-ink": theme.accentInk,
+    ...(theme.soft ? { "--site-soft": theme.soft } : {}),
+    ...(theme.muted ? { "--site-muted": theme.muted } : {}),
   } as CSSProperties;
 
   return (
     <div className={s.page} style={vars}>
-      {/* The rest of the site may wear a dark theme: this page sets its own ground. */}
-      <style>{`html,body{background:${theme.bg};color-scheme:light}`}</style>
+      {/* The ground past the page's ends, overscrolled: the site's own in the light, the house's in the dark. */}
+      <style>{`html{color-scheme:dark}html.light{color-scheme:light}html.light,html.light body{background:${theme.bg}}`}</style>
+      <ThemeToggle className="absolute right-[16px] top-[16px] z-40 min-[1000px]:fixed" />
       <div className={s.shell}>
         <nav className={s.nav} aria-label="On this page">
           <Maker className={s.maker} />
