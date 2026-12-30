@@ -63,7 +63,7 @@ html.light .active\:text-white\/20:active {
 /* The theme switch (ThemeToggle). The browser snapshots the page in the old
    theme and the new one, and the new snapshot shows through a circle growing
    from the toggle: the script animates this mask's size and position. The
-   gradient's last 28px are the circle's soft edge (EDGE in ThemeToggle). */
+   gradient's last 28px are the circle's soft edge (EDGE in theme.ts). */
 html.theme-flip::view-transition-old(root),
 html.theme-flip::view-transition-new(root) {
   animation: none;
